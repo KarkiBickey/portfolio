@@ -197,11 +197,20 @@ html[data-theme='light'] .hero {
 .site-nav {
   margin-top: 26px;
   display: flex;
-  flex-wrap: wrap;
   gap: 12px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.site-nav::-webkit-scrollbar {
+  display: none;
 }
 
 .site-nav a {
+  flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -410,6 +419,22 @@ footer {
 @media (max-width: 620px) {
   .page-wrapper {
     padding: 24px 0 32px;
+  }
+
+  .topbar-inner {
+    padding: 10px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .site-nav {
+    margin-top: 0;
+    width: 100%;
+  }
+
+  .theme-toggle {
+    padding: 8px 14px;
   }
 
   .hero {
